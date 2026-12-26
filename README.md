@@ -83,6 +83,12 @@ the slot step, and the 3×3 block determinant.
 | Product-order width: the exchange lemma behind criterion (C) | `exchange` |
 | Young growth: cells of value `N` are addable corners of `λ(N − 2)` and never touch, even diagonally | `growth_addable`, `growth_isolated` |
 
+### `GoldbachObservations/FlatRun.lean` (slot path)
+| Finding | Lean |
+|---|---|
+| Rows at level `k` form one run: `s_d(N) = k` iff `below(N − p_k) ≤ k + d ≤ below(N − p_(k−1))` | `slot_eq_iff` |
+| Flat-run law: the run has `1 + #{p_j ∈ [N − p_k, N − p_(k−1))}` rows | `flat_run` |
+
 Most of these hold for **any** strictly increasing sequence in place of the primes. That is itself a
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
