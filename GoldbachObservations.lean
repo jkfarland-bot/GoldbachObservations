@@ -5,3 +5,4 @@ import GoldbachObservations.Triangle
 import GoldbachObservations.Harder
 import GoldbachObservations.Slide
 import GoldbachObservations.Permanent
+import GoldbachObservations.More

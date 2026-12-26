@@ -74,6 +74,15 @@ the slot step, and the 3×3 block determinant.
 | A perfect matching of the sheet graph on `1..n` forces `n − 2⌊n/3⌋ ≤ 2π(2n)` | `matching_bound` |
 | With Rosser–Schoenfeld as a named hypothesis, `perm X_n = 0` for every `n ≥ 10^7` | `RosserSchoenfeld`, `no_perfect_matching_of_large` |
 
+### `GoldbachObservations/More.lean` (further exact rules)
+| Finding | Lean |
+|---|---|
+| Linked cells lie in columns of opposite parity | `farey_opposite_parity` |
+| For linked cells with no prime equal to 3, `24 ∣ Vd` and `24 ∣ Vs` | `farey_24` |
+| New sums at a stage: `p_k + p_(k−j)` is old iff a prefix of the last `j` gaps equals a disjoint suffix; `j = 1` is always new; an old `j = 2` sum forces a 3-term AP | `old_sum_iff`, `new_sum_one`, `old_sum_two_ap` |
+| Product-order width: the exchange lemma behind criterion (C) | `exchange` |
+| Young growth: cells of value `N` are addable corners of `λ(N − 2)` and never touch, even diagonally | `growth_addable`, `growth_isolated` |
+
 Most of these hold for **any** strictly increasing sequence in place of the primes. That is itself a
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
