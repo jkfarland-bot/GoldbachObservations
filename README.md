@@ -89,6 +89,43 @@ the slot step, and the 3×3 block determinant.
 | Rows at level `k` form one run: `s_d(N) = k` iff `below(N − p_k) ≤ k + d ≤ below(N − p_(k−1))` | `slot_eq_iff` |
 | Flat-run law: the run has `1 + #{p_j ∈ [N − p_k, N − p_(k−1))}` rows | `flat_run` |
 
+## Six-hour v19.2 run (26 Dec 2026)
+
+### `GoldbachObservations/SixHour.lean` (elementary exact rules)
+| Finding | Lean |
+|---|---|
+| Z1/B15: `2 × 2` block determinant `= (p_i + p_(i+d))(g_(i+d+1) − g_(i+d)) − g_(i+d)(g_i + g_(i+d))`, any sequence | `block2_det` |
+| B15: if the gap does not grow, the block determinant is negative (increasing nonnegative sequence) | `block2_det_neg` |
+| Z1 A2: `3 × 3` Schur form `det = (p_i + p_(i+d)) S_3 + R` | `block3_det` |
+| Z9 R2 / Z5 L1: a pp cell with `a − b ≠ 3` has exactly one of `a, b` divisible by 3 | `pp_cell_xor_three` |
+| Z3 I.4: two positive multiples of 3 never form a pp cell; both prime to 3 forces `a − b = 3` | `not_pp_of_three_dvd`, `pp_cell_both_coprime` |
+| B15(4): rows have opposite parity; `B(6) = {1}`, `B(9) = {2, 4}`; `3 ∤ v`, `2v − 3` composite ⇒ all rows of `v` are multiples of 3 | `rows_parity`, `rows_six`, `rows_nine`, `rows_three_dvd` |
+| Z7-B: `p > 3`, `p, p + g, p + 2g` prime ⇒ `6 ∣ g` | `six_dvd_of_prime_triple` |
+| Y3: `3 ∤ pq`, `p + q ≡ 2 (mod 3)` ⇒ `p ≡ q ≡ 1` | `residue_rule` |
+| Y4 T1: for `3 ∤ h` a summand shared by `N, N + h, N + 2h` is `N − 3`, and this happens iff `N − 3, h + 3, 2h + 3` are prime | `shared_summand_iff` |
+| V5 / B10(4): a `k`-term progression of primes `> k` has every prime `l ≤ k` dividing the difference | `prime_dvd_common_difference` |
+| Y3 L2 / K1: squares are never primitive roots mod an odd prime; cubes never mod `q ≡ 1 (mod 3)` | `sq_not_primitive_root`, `cube_not_primitive_root` |
+
+### `GoldbachObservations/SixHourCarries.lean` (binary carries)
+| Finding | Lean |
+|---|---|
+| Kummer: `carries2 p q` (2-adic valuation of `(p+q).choose p`) counts the binary carries | `carries2_eq_card` |
+| D4 L1: for odd `p, q`, `carries2 p q = v2(p + q) + carries2 (p − 1) (q − 1)` | `carries2_odd` |
+| U4 R1: `carries2 p q ≥ v2(p + q)`, equality iff `(p+q−2).choose (p−1)` is odd | `carries2_odd_ge` |
+| D4: `carries2 u (2^j − u) = j − v2(u)` | `carries2_pow` |
+
+### `GoldbachObservations/SixHourDecode.lean` (decoding and index differences)
+| Finding | Lean |
+|---|---|
+| Z2 Theorem A: `d + 1` entries of row `d + 2` determine the `2d + 1` window, against any increasing decoding by members of the set | `window_decoding` |
+| P1 Lemma 1: equal index difference, `N < N'` ⇒ the lower index moves up and `N' − N ≥ 4·shift` | `shift_lemma` |
+| P1 Cor 2(b), Lemma 3: collisions of `D` differ by at least 4; `D(N)` plus the least lower index determines `N` | `collision_gap`, `D_and_least_index_determine` |
+| P1 Theorem 4(a): rule R2 implies at most one Goldbach exception (abstract form) | `R2_at_most_one_exception` |
+
+Not formalized from this run: the analytic theorems (k-term progressions in `P(N)` for almost all `N`,
+local-maximum densities, primitive-root Theorem B, Theorem M). They rest on Green–Tao, Maynard and
+Montgomery–Vaughan, which are not in Mathlib.
+
 Most of these hold for **any** strictly increasing sequence in place of the primes. That is itself a
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
