@@ -52,13 +52,22 @@ the slot step, and the 3×3 block determinant.
 | Reflection lemma for holes at a stage | `reflection` |
 | A hole-free stage with top prime `P > 13` forces `P − 8, P − 6, P − 2, P` prime | `holefree_quadruplet` |
 
+### `GoldbachObservations/Harder.lean` (harder tier)
+| Finding | Lean |
+|---|---|
+| Greene–Kleitman: a union of `k` chains has at most `∑ min(k, column length)` cells; rows are chains; the top `k` rows reach this bound, so the chain shape is `μ(A)` | `union_chains_column`, `union_chains_bound`, `row_is_chain`, `rows_eq_column_mins` |
+| Legendre colour table: even columns show only `++`/`--`; odd columns are mixed exactly when `p ≡ 3 mod 4`; the colour is the character of `2a`; no zero symbols; square columns `2a = s²` are all `++` | `colour_even`, `colour_odd_one`, `colour_odd_mixed`, `colour_eq_symbol_of_sum`, `colour_nonzero`, `colour_square` |
+| Odd-cycle criterion: a cell set determines an entry iff its component has an odd closed walk (both directions), applied to the triangle | `determined_of_odd`, `not_determined_of_no_odd`, `determines_entry` |
+| Addable cells of `λ(X)`: one per column with `2p_i ≤ X`, plus exactly one on the diagonal | `addable_iff_pos`, `addable_unique`, `addable_exists`, `addable_column`, `addable_diag_exists`, `addable_diag_unique` |
+| Slide graph: a cut prime `r` with `r⁺ + v ≥ 2A + 2L` separates the window | `slide_cut` |
+
 Most of these hold for **any** strictly increasing sequence in place of the primes. That is itself a
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
 
 ## Not yet formalized
-- Harder tier: Legendre colour identities, the odd-cycle criterion for determining cell sets,
-  the slide-graph connectivity criterion, permanent vanishing for large `n`, Greene–Kleitman shape
-  for unions of `k` chains, the addable-cell description of the triangle's Young diagram.
-- Exception lists (for example the 92 square-difference columns, last 3300) are finite computations
-  up to a stated bound; they are not claims about all `N`.
+- The converse half of the slide-graph criterion (a disconnected window always has such a cut).
+  It needs connected components.
+- Permanent vanishing for `n ≥ 14852`, which needs an explicit bound on `π(x)`.
+- The finiteness of any exception list (for example the 50 colour-exception columns, last 619).
+  These are open: they are checked up to a stated bound, not proved for all `N`.
