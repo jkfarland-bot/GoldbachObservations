@@ -7,3 +7,6 @@ import GoldbachObservations.Slide
 import GoldbachObservations.Permanent
 import GoldbachObservations.More
 import GoldbachObservations.FlatRun
+import GoldbachObservations.SixHour
+import GoldbachObservations.SixHourCarries
+import GoldbachObservations.SixHourDecode
