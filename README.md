@@ -61,13 +61,25 @@ the slot step, and the 3×3 block determinant.
 | Addable cells of `λ(X)`: one per column with `2p_i ≤ X`, plus exactly one on the diagonal | `addable_iff_pos`, `addable_unique`, `addable_exists`, `addable_column`, `addable_diag_exists`, `addable_diag_unique` |
 | Slide graph: a cut prime `r` with `r⁺ + v ≥ 2A + 2L` separates the window | `slide_cut` |
 
+### `GoldbachObservations/Slide.lean` (slide graph, full criterion)
+| Finding | Lean |
+|---|---|
+| Crossing cells are connected; unconnected cells are strictly nested; containment is kept along a path | `crossing_conn`, `nested_of_not_conn`, `contains_of_conn` |
+| Theorem D, converse: two unconnected cells are separated by a cut `r` with `r⁺ + v ≥ 2A + 2L` (with `Harder.slide_cut`, the full criterion) | `cut_of_not_conn` |
+
+### `GoldbachObservations/Permanent.lean` (permanent vanishing)
+| Finding | Lean |
+|---|---|
+| Lemma A1: numbers prime to 3 are joined only with difference 3 or sum 3 | `edge_prime_to_three` |
+| A perfect matching of the sheet graph on `1..n` forces `n − 2⌊n/3⌋ ≤ 2π(2n)` | `matching_bound` |
+| With Rosser–Schoenfeld as a named hypothesis, `perm X_n = 0` for every `n ≥ 10^7` | `RosserSchoenfeld`, `no_perfect_matching_of_large` |
+
 Most of these hold for **any** strictly increasing sequence in place of the primes. That is itself a
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
 
 ## Not yet formalized
-- The converse half of the slide-graph criterion (a disconnected window always has such a cut).
-  It needs connected components.
-- Permanent vanishing for `n ≥ 14852`, which needs an explicit bound on `π(x)`.
+- Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
+  and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
 - The finiteness of any exception list (for example the 50 colour-exception columns, last 619).
   These are open: they are checked up to a stated bound, not proved for all `N`.

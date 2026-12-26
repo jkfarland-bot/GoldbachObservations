@@ -3,3 +3,5 @@ import GoldbachObservations.TriangleBasic
 import GoldbachObservations.Lattice
 import GoldbachObservations.Triangle
 import GoldbachObservations.Harder
+import GoldbachObservations.Slide
+import GoldbachObservations.Permanent
