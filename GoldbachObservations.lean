@@ -10,3 +10,6 @@ import GoldbachObservations.FlatRun
 import GoldbachObservations.SixHour
 import GoldbachObservations.SixHourCarries
 import GoldbachObservations.SixHourDecode
+import GoldbachObservations.Run5d
+import GoldbachObservations.TwoCup
+import GoldbachObservations.TwoCupH2

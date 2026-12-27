@@ -130,6 +130,25 @@ Most of these hold for **any** strictly increasing sequence in place of the prim
 finding: these rules carry no information about which numbers are prime, so none of them can force a
 Goldbach pair on its own.
 
+## Twelve-hour v20 run (26-27 Dec 2026)
+
+### `GoldbachObservations/Run5d.lean` (lane T4, Theorem 5d (i))
+- `abs_D_le`: for every `±1` sequence `c`, `|Σ_{n≤m} (-1)^n c(n)| ≤ (m+1) - #{n < m : c n = c (n+1)}`,
+  the number of maximal constant runs. Sharp for `c(n) = (-1)^n`. Applied to `c(n) = χ₋₄(p_n)`.
+
+### `GoldbachObservations/TwoCup.lean` (lane T2, 2-cups and 2-caps)
+- `stepA`: the midpoint recursion; more than `C(a+b, a)` reals contain a weak doubling chain
+  (`y_{j+1} - y_j ≥ y_j - y_0`) of length `a+2`, or one of length `b+2` in the negated set.
+- `cup_of_chain`: `y_0, y_1, y_3, …, y_{2m-3}` of a weak doubling chain of length `2m-2` is an
+  `m`-point 2-cup.
+- `cup_or_cap`: more than `C(2k+2l-8, 2k-4)` reals contain a `k`-point 2-cup or an `l`-point 2-cap.
+- `g2_four_four`: any 71 reals contain a 4-point 2-cup or 2-cap, so `g₂(4,4) ≤ 70`
+  (with BP24's 22-point sets: `22 ≤ g₂(4,4) ≤ 70`).
+
+### `GoldbachObservations/TwoCupH2.lean` (lane T2, Theorem H2 upper bound)
+- `upper`: `3l - 4` reals contain a 3-point 2-cup or an `l`-point 2-cap, i.e. `g₂(3,l) ≤ 3l - 5`.
+  The matching construction is not formalized.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
