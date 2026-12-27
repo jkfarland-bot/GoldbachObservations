@@ -149,6 +149,14 @@ Goldbach pair on its own.
 - `upper`: `3l - 4` reals contain a 3-point 2-cup or an `l`-point 2-cap, i.e. `g₂(3,l) ≤ 3l - 5`.
   The matching construction is not formalized.
 
+### `GoldbachObservations/RaceQ.lean` (lane T5, Theorem Q)
+- `two_eps`: class parity, `2 ε(p+q) = χ₋₃(p) + χ₋₃(q)` for primes `p, q ≥ 5`.
+- `theoremQ_a`: for the mod-3 class race `D(X) = Σ_{N ≤ X} ε(N) r(N)` (`ε = +1, -1` on
+  `N ≡ 2, 4 mod 6`; `r` = unordered partitions into odd primes), exactly
+  `2 D(X) = Σ_{5 ≤ p ≤ X} Δ(X - p) + Δ(X/2) - 2 Δ(X - 3)`, `Δ(y) = Σ_{5 ≤ q ≤ y} χ₋₃(q)`.
+- `A_le_two`: for `N ≡ 1 (mod 3)`, at most two representations `N = p + s²` with `p, s` prime
+  (one has `s = 3`, the other `p = 3`).
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
