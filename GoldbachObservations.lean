@@ -28,3 +28,6 @@ import GoldbachObservations.V21LemmaZ
 import GoldbachObservations.V21O14
 import GoldbachObservations.V21LemmaT
 import GoldbachObservations.V21Shift
+import GoldbachObservations.V21LemmaC
+import GoldbachObservations.V21K1B
+import GoldbachObservations.V21Window

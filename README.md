@@ -219,7 +219,7 @@ Goldbach pair on its own.
 - `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
   pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
 
-### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`
+### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`, `V21LemmaC`, `V21K1B`, `V21Window`
 - `V21Triple.T_subset`, `T_le_two`, `T_eq_two_iff`: if `3 ∤ N`, the primes `p < N` with `N - p` and
   `N + p` prime lie in `{3, N - 3}`; so `T(N) ≤ 2`, with `T(N) = 2` iff `N - 3`, `N + 3`, `2N - 3` are prime.
 - `V21LemmaZ.lemma_Z`: for even `N` and odd `p < N`, `(N | N - p) = (N* | p)` (Jacobi symbols), with
@@ -232,6 +232,16 @@ Goldbach pair on its own.
 - `V21Shift.shift`, `shift_card`, `shift_empty`, `shift_full`: for a finite set `S` of primes and even `N`,
   deleting the larger members `Q` of partitions of `N` in `S` raises `L_S(N) = Σ λ(N - p)` by `|Q|`,
   `|Q| = r_S(N) - [N/2 ∈ S]`, leaves no off-diagonal partition, and deleting `N/2` too raises it by `r_S(N)`.
+- `V21LemmaC.lemma_C`, `relGraph_colorable`: for forms `a n + b` (`a ≥ 1`, `b` odd) related by odd `c, c'`
+  and `e = ±1` with `c a = c' a'`, `c b - c' b' = 2e`, the colour `(odd part of a)·b mod 4` changes along every
+  relation, so the relation graph is bipartite. `K3D_indep`, `K3D_necessary`, `K3D_pigeonhole`: a bipartite
+  graph on `k` vertices has an independent `⌈k/2⌉`-set, so "every `m`-subset has an edge" needs `m ≥ ⌈k/2⌉ + 1`;
+  `ν` disjoint edges and `m = ν + 1` suffice.
+- `V21K1B.K1B_flip`: for `X ≡ 2 mod 4` with `X - 3` prime, reversing the `χ₋₄` colour of `X - 3` gives
+  `mono(c; X) + [r*(X) = 1] = mono(χ₋₄; X)`; `K1B_cor`: if `χ₋₄` is optimal at such `X ≥ 10`, then `X = q + r`
+  with primes `3 < q < r`.
+- `V21Window.lemma_13_1_lower`, `lemma_13_1_upper`: for `N ≡ 2 mod 6`, `N ≥ 8`, the least set of primes
+  meeting every representation of `N` and `N + 2` has exactly `r(N) + r(N+2) - [N - 3 prime]` elements.
 
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
