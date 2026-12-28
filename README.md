@@ -168,6 +168,21 @@ Goldbach pair on its own.
 - `A_le_two`: for `N ≡ 1 (mod 3)`, at most two representations `N = p + s²` with `p, s` prime
   (one has `s = 3`, the other `p = 3`).
 
+### `GoldbachObservations/Run5dRuns.lean` (lane T4, Theorem 5d (i), odd-run form)
+- `abs_D_le_Rodd`: for every `±1` sequence, `|Σ_{n≤m} (-1)^n c(n)|` is at most the number of
+  odd-length maximal constant runs of `c 0, …, c m` (even runs cancel). Sharp for `c(n) = (-1)^n`.
+
+### `GoldbachObservations/HeredH.lean` (lane T2, Theorem H, hereditary transfer)
+- `theoremH`: for a hereditary, translation-invariant property `F` of finite integer sets,
+  (a) bounded-diameter `m`-strings of consecutive primes in `F` at arbitrarily large index, for
+  every `m` ⇒ (a') one `m`-string of primes `> m` in `F`, for every `m` ⇒ (b) admissible `k`-sets
+  in `F` for every `k` ⇒ (a). The step (b) ⇒ (a) uses Banks–Freiberg–Turnage-Butterbaugh
+  (arXiv 1311.7003, Thm 1) as the named hypothesis `BFTB` (Maynard-type, not in Mathlib); the other
+  steps are unconditional (`admissible_Str`: `m` primes `> m` are admissible).
+- `admissible_pow`, `sidon_pow`, `apfree_pow`: `{k#·2^j : 1 ≤ j ≤ k}` is admissible, Sidon and
+  3-AP-free; `H2`: under `BFTB`, Sidon and 3-AP-free `m`-strings of consecutive primes for every `m`.
+- `H1_residue`: three points with all differences `≡ c (mod D)` force `c ≡ 0`.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
