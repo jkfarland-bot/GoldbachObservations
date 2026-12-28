@@ -147,7 +147,18 @@ Goldbach pair on its own.
 
 ### `GoldbachObservations/TwoCupH2.lean` (lane T2, Theorem H2 upper bound)
 - `upper`: `3l - 4` reals contain a 3-point 2-cup or an `l`-point 2-cap, i.e. `g₂(3,l) ≤ 3l - 5`.
-  The matching construction is not formalized.
+
+### `GoldbachObservations/TwoCupH2Lower.lean` (lane T2, Theorem H2 construction)
+- `lower`: blind prover BP24's block construction (here with tails `0` and `16^u·(25, 40, 64)`)
+  gives `3l - 5` reals with no 3-point 2-cup and no `l`-point 2-cap. With `upper`,
+  `g₂(3,l) = 3l - 5` exactly, for every `l ≥ 3`.
+
+### `GoldbachObservations/RX.lean` (lane T2, Theorem RX)
+- `theoremRX`: for `k, l ≥ 3` the largest set of reals with no `k`-cup and no `l`-cap (strict
+  monotone gaps; 3-term progressions are neither) has exactly `C(k+l-4, k-2) + C(k+l-6, k-3)`
+  points. Upper bound: the Erdős–Szekeres split with the tie case absorbed (`split`). Lower bound:
+  the doubling construction `A ∪ (D + B)` (`combine`). First values `g(m,m) = 3, 8, 26, 90`, so
+  `R(m) = 4, 9, 27, 91`.
 
 ### `GoldbachObservations/RaceQ.lean` (lane T5, Theorem Q)
 - `two_eps`: class parity, `2 ε(p+q) = χ₋₃(p) + χ₋₃(q)` for primes `p, q ≥ 5`.
