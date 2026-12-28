@@ -18,3 +18,8 @@ import GoldbachObservations.RX
 import GoldbachObservations.TwoCupH2Lower
 import GoldbachObservations.HeredH
 import GoldbachObservations.Run5dRuns
+import GoldbachObservations.O21
+import GoldbachObservations.RXS
+import GoldbachObservations.RXD
+import GoldbachObservations.RXC
+import GoldbachObservations.WindowT

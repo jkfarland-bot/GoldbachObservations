@@ -183,6 +183,42 @@ Goldbach pair on its own.
   3-AP-free; `H2`: under `BFTB`, Sidon and 3-AP-free `m`-strings of consecutive primes for every `m`.
 - `H1_residue`: three points with all differences `≡ c (mod D)` force `c ≡ 0`.
 
+### `GoldbachObservations/O21.lean` (seat O21, Lemma D and Theorem T on summand sets)
+- `lemmaD` (order-only, any summand set `A`): for `N ≤ N'`, `L(N) = L(N') ↔ S(N') = S(N) + (N' - N)`
+  and `S(N) = S(N') ↔ L(N') = L(N) + (N' - N)` (`S`, `L` = smaller, larger summands of column `N`).
+- `theoremT_i`, `theoremT_ii` (odd primes, residue forcing): equal smaller-summand sets with
+  `N > 2l` force column `N` to avoid the class `N' mod l` (and `N'` the class `N mod l`); equal
+  larger-summand sets allow at most the single partition `p = l - c`, resp. `p' = l + c`.
+
+### `GoldbachObservations/RXS.lean` (lane T2, Theorem RX-S)
+- `theoremRXS`: in a `(k,l)`-extremal set (`k, l ≥ 4`) the right endpoints `B` of `(k-1)`-cups form
+  a final segment, `A = S \ B` is `(k-1,l)`-extremal, `B` is `(k,l-1)`-extremal, every point of `A`
+  lies below every point of `B`, and `A` is exactly the set of left endpoints of `(l-1)`-caps.
+  Infrastructure: reflection `x ↦ -x` (`hasCup_negS`), cut lemma (`cupEnds_final`), `Hr_symm`.
+
+### `GoldbachObservations/RXD.lean` (lane T2, Lemma D, blind prover BP11)
+- `lemmaD`: in a `(k,l)`-extremal set (`k, l ≥ 4`) split `A | B`, every difference inside `A` and
+  every difference inside `B` is at most every cross difference; so
+  `min B - max A ≥ max(diam A, diam B)`. Proved by the simultaneous induction `spine` on `k + l`,
+  carrying the spine facts (cups/caps through the first two, last two, first and third points).
+
+### `GoldbachObservations/RXC.lean` (lane T2, Theorem RX-C: junction structure and count arithmetic)
+- `junction_cup`, `junction_cap`: in an extremal `Y = A | B` every cross triple `(x, x', q)` is a cup or
+  flat and every `(p, q, q')` is a cap or flat, with flats only at the two junction triples
+  `(min A, max A, min B)` and `(max A, min B, max B)` (from Lemma D).
+- `count_recursion`, `count_unique`: `2^(C(k+l-4,k-2) - 2)` is the unique solution of `N = 4·N·N`
+  with `N(3,l) = 2^(l-3)`, `N(k,3) = 2^(k-3)`. (The enumeration of realised sign patterns itself,
+  including the base cases `k = 3`, `l = 3` and the realisability of all four junction choices, is not
+  formalized.)
+
+### `GoldbachObservations/WindowT.lean` (lane T2-1, Theorem W / Theorem T (i),(ii), Theorem N)
+- `theoremW_A`: a window rule `ψ(g_i, …, g_{i+K-1})` (any predicate `ψ`) holds for every strictly
+  increasing odd sequence iff `ψ` holds on all words of positive even gaps.
+- `theoremW_B`, `theoremW_primes`: if `ψ` holds on admissible words (partial sums miss a class mod
+  every prime `q ≤ K+1`) the rule holds for the primes from the first prime `> K+1` on.
+- `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
+  pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.

@@ -177,21 +177,36 @@ lemma base_cap (S : Finset ℝ) (a : ℕ) (hk : ¬ HasCup S (a + 3)) (h3 : ¬ Ha
     · rw [show j = 0 by omega]; simp; linarith
   · exact h
 
-/-- The Erdős–Szekeres split with ties (lemma 3 of the note). -/
-lemma split (S : Finset ℝ) (a b : ℕ) (hk : ¬ HasCup S (a + 4)) (hl : ¬ HasCap S (b + 4)) :
-    ∃ T ⊆ S, ¬ HasCup (S \ T) (a + 3) ∧ ¬ HasCap (S \ T) (b + 4) ∧
-      ¬ HasCup T (a + 4) ∧ ¬ HasCap T (b + 3) := by
+/-- Right endpoints of `m`-cups of `S`. -/
+noncomputable def cupEnds (S : Finset ℝ) (m : ℕ) : Finset ℝ :=
+  haveI := Classical.decPred
+    (fun x : ℝ => ∃ g, (∀ i, i < m → g i ∈ S) ∧ Cup g m ∧ g (m - 1) = x)
+  S.filter (fun x => ∃ g, (∀ i, i < m → g i ∈ S) ∧ Cup g m ∧ g (m - 1) = x)
+
+lemma mem_cupEnds {S : Finset ℝ} {m : ℕ} {x : ℝ} :
+    x ∈ cupEnds S m ↔ x ∈ S ∧ ∃ g, (∀ i, i < m → g i ∈ S) ∧ Cup g m ∧ g (m - 1) = x := by
   classical
-  set T := S.filter (fun x => ∃ g, (∀ i, i < a + 3 → g i ∈ S) ∧ Cup g (a + 3) ∧ g (a + 2) = x)
-  refine ⟨T, Finset.filter_subset _ _, ?_, fun h => hl (hasCap_mono Finset.sdiff_subset h),
-    fun h => hk (hasCup_mono (Finset.filter_subset _ _) h), ?_⟩
+  unfold cupEnds; exact Finset.mem_filter
+
+lemma cupEnds_subset (S : Finset ℝ) (m : ℕ) : cupEnds S m ⊆ S :=
+  fun _ hx => (mem_cupEnds.1 hx).1
+
+/-- The Erdős–Szekeres split with ties (lemma 3 of the note), with `T` the right endpoints of
+`(k-1)`-cups. -/
+lemma split_cupEnds (S : Finset ℝ) (a b : ℕ) (hk : ¬ HasCup S (a + 4))
+    (hl : ¬ HasCap S (b + 4)) :
+    ¬ HasCup (S \ cupEnds S (a + 3)) (a + 3) ∧ ¬ HasCap (S \ cupEnds S (a + 3)) (b + 4) ∧
+      ¬ HasCup (cupEnds S (a + 3)) (a + 4) ∧ ¬ HasCap (cupEnds S (a + 3)) (b + 3) := by
+  refine ⟨?_, fun h => hl (hasCap_mono Finset.sdiff_subset h),
+    fun h => hk (hasCup_mono (cupEnds_subset _ _) h), ?_⟩
   · rintro ⟨g, hgS, hg⟩
     have hm := Finset.mem_sdiff.1 (hgS (a + 2) (by omega))
-    exact hm.2 (Finset.mem_filter.2
+    exact hm.2 (mem_cupEnds.2
       ⟨hm.1, g, fun i hi => (Finset.mem_sdiff.1 (hgS i hi)).1, hg, rfl⟩)
   · rintro ⟨c, hcT, hc⟩
-    have hcS : ∀ i, i < b + 3 → c i ∈ S := fun i hi => (Finset.mem_filter.1 (hcT i hi)).1
-    obtain ⟨p, hpS, hp, hp0⟩ := (Finset.mem_filter.1 (hcT 0 (by omega))).2
+    have hcS : ∀ i, i < b + 3 → c i ∈ S := fun i hi => (mem_cupEnds.1 (hcT i hi)).1
+    obtain ⟨p, hpS, hp, hp0⟩ := (mem_cupEnds.1 (hcT 0 (by omega))).2
+    have hp0' : p (a + 2) = c 0 := hp0
     have c01 := hc.1 0 (by omega)
     have c12 := hc.1 1 (by omega)
     rcases lt_trichotomy (c 1 - c 0) (c 0 - p (a + 1)) with h | h | h
@@ -205,15 +220,21 @@ lemma split (S : Finset ℝ) (a b : ℕ) (hk : ¬ HasCup S (a + 4)) (hl : ¬ Has
       · by_cases hi' : i < a + 3
         · simp only [hi', ite_true]; exact hpS i hi'
         · simp only [hi', ite_false]; exact hcS 2 (by omega)
-      · simp only [show a + 3 - 1 = a + 2 by omega, show a + 3 - 2 = a + 1 by omega, hp0]
+      · simp only [show a + 3 - 1 = a + 2 by omega, show a + 3 - 2 = a + 1 by omega, hp0']
         linarith
     · apply hk
       refine ⟨_, fun i hi => ?_, cup_snoc (z := c 1) hp (by omega) ?_⟩
       · by_cases hi' : i < a + 3
         · simp only [hi', ite_true]; exact hpS i hi'
         · simp only [hi', ite_false]; exact hcS 1 (by omega)
-      · simp only [show a + 3 - 1 = a + 2 by omega, show a + 3 - 2 = a + 1 by omega, hp0]
+      · simp only [show a + 3 - 1 = a + 2 by omega, show a + 3 - 2 = a + 1 by omega, hp0']
         linarith
+
+/-- The split in existential form, as used by `upper`. -/
+lemma split (S : Finset ℝ) (a b : ℕ) (hk : ¬ HasCup S (a + 4)) (hl : ¬ HasCap S (b + 4)) :
+    ∃ T ⊆ S, ¬ HasCup (S \ T) (a + 3) ∧ ¬ HasCap (S \ T) (b + 4) ∧
+      ¬ HasCup T (a + 4) ∧ ¬ HasCap T (b + 3) :=
+  ⟨cupEnds S (a + 3), cupEnds_subset _ _, split_cupEnds S a b hk hl⟩
 
 /-! ### The size recursion -/
 
