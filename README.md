@@ -202,6 +202,23 @@ Goldbach pair on its own.
   `min B - max A ≥ max(diam A, diam B)`. Proved by the simultaneous induction `spine` on `k + l`,
   carrying the spine facts (cups/caps through the first two, last two, first and third points).
 
+### `GoldbachObservations/RXC.lean` (lane T2, Theorem RX-C: junction structure and count arithmetic)
+- `junction_cup`, `junction_cap`: in an extremal `Y = A | B` every cross triple `(x, x', q)` is a cup or
+  flat and every `(p, q, q')` is a cap or flat, with flats only at the two junction triples
+  `(min A, max A, min B)` and `(max A, min B, max B)` (from Lemma D).
+- `count_recursion`, `count_unique`: `2^(C(k+l-4,k-2) - 2)` is the unique solution of `N = 4·N·N`
+  with `N(3,l) = 2^(l-3)`, `N(k,3) = 2^(k-3)`. (The enumeration of realised sign patterns itself,
+  including the base cases `k = 3`, `l = 3` and the realisability of all four junction choices, is not
+  formalized.)
+
+### `GoldbachObservations/WindowT.lean` (lane T2-1, Theorem W / Theorem T (i),(ii), Theorem N)
+- `theoremW_A`: a window rule `ψ(g_i, …, g_{i+K-1})` (any predicate `ψ`) holds for every strictly
+  increasing odd sequence iff `ψ` holds on all words of positive even gaps.
+- `theoremW_B`, `theoremW_primes`: if `ψ` holds on admissible words (partial sums miss a class mod
+  every prime `q ≤ K+1`) the rule holds for the primes from the first prime `> K+1` on.
+- `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
+  pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.

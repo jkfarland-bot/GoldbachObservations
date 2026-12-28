@@ -21,3 +21,5 @@ import GoldbachObservations.Run5dRuns
 import GoldbachObservations.O21
 import GoldbachObservations.RXS
 import GoldbachObservations.RXD
+import GoldbachObservations.RXC
+import GoldbachObservations.WindowT
