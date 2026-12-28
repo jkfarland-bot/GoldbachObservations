@@ -219,6 +219,20 @@ Goldbach pair on its own.
 - `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
   pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
 
+### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`
+- `V21Triple.T_subset`, `T_le_two`, `T_eq_two_iff`: if `3 ∤ N`, the primes `p < N` with `N - p` and
+  `N + p` prime lie in `{3, N - 3}`; so `T(N) ≤ 2`, with `T(N) = 2` iff `N - 3`, `N + 3`, `2N - 3` are prime.
+- `V21LemmaZ.lemma_Z`: for even `N` and odd `p < N`, `(N | N - p) = (N* | p)` (Jacobi symbols), with
+  `N* = N` if `4 ∣ N` and `-N` otherwise; `Z1` (partition form) and `lemma_Z_inert`: the parity of the
+  number of prime factors of `N - p` inert in `ℚ(√N)` is fixed by `p` alone (`jacobi_eq_neg_one_pow`).
+- `V21O14.O14_ID`: for `n ≥ 3`, `#{odd m ≤ n : m prime, Ω(2n-m) ≥ 2} - #{odd m ≤ n : Ω(m) ≥ 2, 2n-m prime}
+  = π(n) + π(n-1) - π(2n-2) - 1`.
+- `V21LemmaT.lemmaT_i`, `lemmaT_ii`, `lemmaT_iii`: the Fermat cell `(n, d)`, `v = n² - d²`, has no divisor
+  of `v` in `(n - d, n]` when `n + d` is prime, when `n - d` is an odd prime and `2d ≤ n`, or when `d² < n`.
+- `V21Shift.shift`, `shift_card`, `shift_empty`, `shift_full`: for a finite set `S` of primes and even `N`,
+  deleting the larger members `Q` of partitions of `N` in `S` raises `L_S(N) = Σ λ(N - p)` by `|Q|`,
+  `|Q| = r_S(N) - [N/2 ∈ S]`, leaves no off-diagonal partition, and deleting `N/2` too raises it by `r_S(N)`.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
