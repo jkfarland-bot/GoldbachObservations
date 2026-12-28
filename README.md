@@ -183,6 +183,25 @@ Goldbach pair on its own.
   3-AP-free; `H2`: under `BFTB`, Sidon and 3-AP-free `m`-strings of consecutive primes for every `m`.
 - `H1_residue`: three points with all differences `≡ c (mod D)` force `c ≡ 0`.
 
+### `GoldbachObservations/O21.lean` (seat O21, Lemma D and Theorem T on summand sets)
+- `lemmaD` (order-only, any summand set `A`): for `N ≤ N'`, `L(N) = L(N') ↔ S(N') = S(N) + (N' - N)`
+  and `S(N) = S(N') ↔ L(N') = L(N) + (N' - N)` (`S`, `L` = smaller, larger summands of column `N`).
+- `theoremT_i`, `theoremT_ii` (odd primes, residue forcing): equal smaller-summand sets with
+  `N > 2l` force column `N` to avoid the class `N' mod l` (and `N'` the class `N mod l`); equal
+  larger-summand sets allow at most the single partition `p = l - c`, resp. `p' = l + c`.
+
+### `GoldbachObservations/RXS.lean` (lane T2, Theorem RX-S)
+- `theoremRXS`: in a `(k,l)`-extremal set (`k, l ≥ 4`) the right endpoints `B` of `(k-1)`-cups form
+  a final segment, `A = S \ B` is `(k-1,l)`-extremal, `B` is `(k,l-1)`-extremal, every point of `A`
+  lies below every point of `B`, and `A` is exactly the set of left endpoints of `(l-1)`-caps.
+  Infrastructure: reflection `x ↦ -x` (`hasCup_negS`), cut lemma (`cupEnds_final`), `Hr_symm`.
+
+### `GoldbachObservations/RXD.lean` (lane T2, Lemma D, blind prover BP11)
+- `lemmaD`: in a `(k,l)`-extremal set (`k, l ≥ 4`) split `A | B`, every difference inside `A` and
+  every difference inside `B` is at most every cross difference; so
+  `min B - max A ≥ max(diam A, diam B)`. Proved by the simultaneous induction `spine` on `k + l`,
+  carrying the spine facts (cups/caps through the first two, last two, first and third points).
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
