@@ -4,8 +4,8 @@ import Mathlib
 # v20 run (27 Dec 2026), lane T2: Theorem H2, upper bound
 
 `g₂(3, l) ≤ 3l - 5`: every `3l - 4` reals contain a 3-point 2-cup or an `l`-point 2-cap.
-(The matching construction, `3l - 5` reals with neither, is blind prover BP24's; it is not
-formalized here.) A 3-point 2-cup is `a < b < c` with `c - b ≥ 2 (b - a)`; a 2-cap is a chain in
+(The matching construction, `3l - 5` reals with neither, is blind prover BP24's; it is in
+`TwoCupH2Lower.lean`.) A 3-point 2-cup is `a < b < c` with `c - b ≥ 2 (b - a)`; a 2-cap is a chain in
 which every consecutive triple `A < B < C` has `B - A ≥ 2 (C - B)`.
 
 With `l = k + 2` and the points `x 0 < ⋯ < x (3k+1)`, if no triple `(x i, x (i+1), x (3k+1))` is a

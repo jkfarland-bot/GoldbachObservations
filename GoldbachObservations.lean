@@ -14,3 +14,5 @@ import GoldbachObservations.Run5d
 import GoldbachObservations.TwoCup
 import GoldbachObservations.TwoCupH2
 import GoldbachObservations.RaceQ
+import GoldbachObservations.RX
+import GoldbachObservations.TwoCupH2Lower
