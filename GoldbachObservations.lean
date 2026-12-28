@@ -23,3 +23,8 @@ import GoldbachObservations.RXS
 import GoldbachObservations.RXD
 import GoldbachObservations.RXC
 import GoldbachObservations.WindowT
+import GoldbachObservations.V21Triple
+import GoldbachObservations.V21LemmaZ
+import GoldbachObservations.V21O14
+import GoldbachObservations.V21LemmaT
+import GoldbachObservations.V21Shift
