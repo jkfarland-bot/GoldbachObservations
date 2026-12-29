@@ -31,3 +31,4 @@ import GoldbachObservations.V21Shift
 import GoldbachObservations.V21LemmaC
 import GoldbachObservations.V21K1B
 import GoldbachObservations.V21Window
+import GoldbachObservations.V21Theorem8
