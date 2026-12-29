@@ -219,7 +219,7 @@ Goldbach pair on its own.
 - `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
   pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
 
-### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`, `V21LemmaC`, `V21K1B`, `V21Window`, `V21Theorem8`
+### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`, `V21LemmaC`, `V21K1B`, `V21Window`, `V21Theorem8`, `V21K5C`, `V21K1O`, `V21K1A`, `V21SC1L`
 - `V21Triple.T_subset`, `T_le_two`, `T_eq_two_iff`: if `3 ∤ N`, the primes `p < N` with `N - p` and
   `N + p` prime lie in `{3, N - 3}`; so `T(N) ≤ 2`, with `T(N) = 2` iff `N - 3`, `N + 3`, `2N - 3` are prime.
 - `V21LemmaZ.lemma_Z`: for even `N` and odd `p < N`, `(N | N - p) = (N* | p)` (Jacobi symbols), with
@@ -246,6 +246,18 @@ Goldbach pair on its own.
   both dividing `∏ tⱼ(N)`, number at most `Σ dⱼ + π(X)(1 + Σ (2dⱼ + Lⱼ))`, `Lⱼ = ⌈log₂(Hⱼ(dⱼ+1))⌉`
   (no prime-number estimate). `cov_density_zero`: this count is `o(X)` (Mathlib's Chebyshev bound);
   `not_eventually_covered`: no finite family of polynomial terms supplies witnesses for all large even `N`.
+- `V21K5C.K5C`: if `h(N) > 0`, `κ x(N) < 1` and `r(N) ≥ h(N) e(N) (1 - κ x(N))` for even `N ≥ N₁`, with
+  `e(N) = inf_{even M > N} r(M)`, then each zero of `r` above `N₁` has a later one; `K5C_infinite`: the
+  zeros above `N₁` are none or infinitely many.
+- `V21K1O.K1O`: two-colour `[1, m]`; column `s` is mono if `s = i + j`, `i < j`, same colour. The minimum
+  number of mono columns is `⌊(m-1)/2⌋` for `m ≥ 1`, `m ≠ 3, 5` (`K1O_lower` for every `m ≥ 6` by an
+  induction `m → m + 2`; `K1O_attained` by the parity colouring); `K1O_exceptions`: `0` at `m = 3`, `1` at `m = 5`.
+- `V21K1A.K1A`: every two-colouring of the primes makes some `N ∈ [a, b]` monochromatic through `N = p + q`,
+  `p ≠ q` odd primes, iff the window contains `p + q` and `q + s` for three consecutive odd primes `p < q < s`.
+- `V21SC1L.SC1L`: with `h(N) ≤ H` meaning `N = p + q` (odd primes) and `(a, u) ≠ 0`, `|uq - ap| ≤ H`,
+  `a, u ≤ H`, the even `N ≤ X` with `h(N) ≤ H` number at most `C H² X / log X` for `1 ≤ H ≤ √X`,
+  unconditionally (Mathlib's `θ(y) ≤ y log 4`); `SC1L_height`: if all even `N ∈ [6, X]` have `h(N) ≤ H`
+  then `X/2 - 3 ≤ C H² X / log X`, so `max_{N ≤ X} h(N) ≫ √(log X)`.
 
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),

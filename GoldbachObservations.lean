@@ -32,3 +32,7 @@ import GoldbachObservations.V21LemmaC
 import GoldbachObservations.V21K1B
 import GoldbachObservations.V21Window
 import GoldbachObservations.V21Theorem8
+import GoldbachObservations.V21K5C
+import GoldbachObservations.V21K1O
+import GoldbachObservations.V21K1A
+import GoldbachObservations.V21SC1L
