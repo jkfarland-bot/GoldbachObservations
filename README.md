@@ -219,7 +219,7 @@ Goldbach pair on its own.
 - `theoremN`: the same on every infinite set of primes, e.g. primes `≡ 1 mod 4` (`p1_sumset`: their
   pairwise sums are `≡ 2 mod 4`), so local window rules carry no binary-Goldbach content.
 
-### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`, `V21LemmaC`, `V21K1B`, `V21Window`
+### v21 six-hour run (28 Dec 2026): `V21Triple`, `V21LemmaZ`, `V21O14`, `V21LemmaT`, `V21Shift`, `V21LemmaC`, `V21K1B`, `V21Window`, `V21Theorem8`
 - `V21Triple.T_subset`, `T_le_two`, `T_eq_two_iff`: if `3 ∤ N`, the primes `p < N` with `N - p` and
   `N + p` prime lie in `{3, N - 3}`; so `T(N) ≤ 2`, with `T(N) = 2` iff `N - 3`, `N + 3`, `2N - 3` are prime.
 - `V21LemmaZ.lemma_Z`: for even `N` and odd `p < N`, `(N | N - p) = (N* | p)` (Jacobi symbols), with
@@ -242,6 +242,10 @@ Goldbach pair on its own.
   with primes `3 < q < r`.
 - `V21Window.lemma_13_1_lower`, `lemma_13_1_upper`: for `N ≡ 2 mod 6`, `N ≥ 8`, the least set of primes
   meeting every representation of `N` and `N + 2` has exactly `r(N) + r(N+2) - [N - 3 prime]` elements.
+- `V21Theorem8.theorem8`: for nonzero `t₁, …, t_k ∈ ℤ[x]`, the even `N ≤ X` with `N = p + q`, primes `p, q`
+  both dividing `∏ tⱼ(N)`, number at most `Σ dⱼ + π(X)(1 + Σ (2dⱼ + Lⱼ))`, `Lⱼ = ⌈log₂(Hⱼ(dⱼ+1))⌉`
+  (no prime-number estimate). `cov_density_zero`: this count is `o(X)` (Mathlib's Chebyshev bound);
+  `not_eventually_covered`: no finite family of polynomial terms supplies witnesses for all large even `N`.
 
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
