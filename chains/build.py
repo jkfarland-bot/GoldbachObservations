@@ -3,7 +3,7 @@
 
 The chains are about 430 generated modules. Several need 5-7 GB each, so `lake build` (which compiles
 in parallel without a memory limit) can exhaust a 16 GB machine. This script compiles each module with
-`lean` directly, in dependency order, at most JOBS at a time, and writes .olean files to chains/.olean.
+`lean` directly, in dependency order, at most JOBS at a time (default 1: some modules need 7 GB, and two together exhausted a 16 GB CI runner), and writes .olean files to chains/.olean.
 A module whose source and imports are unchanged since its last successful compile is skipped
 (stamp files in chains/.olean), so a cached rerun is fast.
 
@@ -14,7 +14,7 @@ import hashlib, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, ".olean")
-JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 TOPS = ("LB11S43", "LB11SKD", "LB12S43", "LB12SKD", "LB13S43", "LB14S53")
 
 

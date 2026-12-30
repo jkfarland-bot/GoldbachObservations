@@ -291,7 +291,7 @@ they rest on certified zeros not available in Mathlib.
 
 ### Certificate chains (v22 run): `chains/`
 About 430 generated modules from Lean bench seats LB-11 to LB-16, outside the default `lake build` target.
-They are compiled by `chains/build.py` (dependency order, two at a time: several modules need 5-7 GB) and
+They are compiled by `chains/build.py` (dependency order, one at a time by default: several modules need 5-7 GB) and
 checked in CI by the separate workflow `chains.yml`, which runs only when `chains/` changes and takes several
 hours. `chains/Audit.lean` prints the axioms of the main results.
 - `LB13.e17_43` (`LB13S43/Full63.lean`): for every even `N` with `4 ≤ N ≤ 184427452654538345699932640`,
