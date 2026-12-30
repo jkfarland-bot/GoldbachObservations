@@ -16,3 +16,15 @@ jobs:
           df -h /
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Build the v22 modules one at a time
+        # Several V22 certificate modules need several GB each; built in parallel they exhaust the
+        # runner's memory and the runner is shut down. One at a time they fit.
+        run: |
+          for f in GoldbachObservations/V22/*.lean; do
+            m="${f%.lean}"; m="${m//\//.}"
+            echo "::group::$m"; lake build "$m"; echo "::endgroup::"
+          done
+      - name: Build the library
+        run: lake build
