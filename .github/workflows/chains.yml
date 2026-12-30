@@ -31,7 +31,7 @@ jobs:
           path: chains/.olean
           key: chains-${{ hashFiles('chains/**/*.lean', 'lake-manifest.json', 'lean-toolchain') }}
           restore-keys: chains-
-      - name: Compile the chains (one module at a time: some need 7 GB)
+      - name: Compile the chains, one module at a time (some need 7 GB)
         run: lake env python3 chains/build.py 1
       - name: Save compiled chain modules
         if: always()
