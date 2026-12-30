@@ -259,6 +259,36 @@ Goldbach pair on its own.
   unconditionally (Mathlib's `θ(y) ≤ y log 4`); `SC1L_height`: if all even `N ∈ [6, X]` have `h(N) ≤ H`
   then `X/2 - 3 ≤ C H² X / log X`, so `max_{N ≤ X} h(N) ≫ √(log X)`.
 
+### v22 fifteen-hour run (29-30 Dec 2026): `GoldbachObservations/V22/`
+Files written by the run's Lean bench seats LB-1 to LB-11 (module name = seat + request). Every file imports
+only Mathlib; finite parts use `decide +kernel` on Bool checkers with proved bridge lemmas (no `native_decide`).
+- **Exception lists, finite ranges.** `LB1_E1_1`: `N = a + b` with `d(a) = d(b)` for every `N ∈ [3, 2000]` except
+  `{3, 4, 6, 11, 17, 51}`, plus the multiplicative lemma `E1_1_R4_lemmaL`. `LB1_E1_3`, `LB1_E1_4`, `LB1_E2_2`
+  (the `(3,2)` index relation for even `N ∈ [1186, 5000]`, failing at 1184), `LB2_E1_7` (`O3(N) = 0` list to 2400).
+- **Theorem X34 and its relatives.** `LB3_E1_8`: for even `N ∈ [4, 2000]` a prime `p ∈ (N/2, N)` with `q(N) ∣ N - p`
+  exists iff `N ∉ {4, 6, 26, 40}`. `LB4_E1_10`: the odd form (exceptions `{9, 11, 15, 25, 31, 35, 37, 59}`) and
+  R2-R5. `LB5_E1_8_R2`: AP prime gaps at most 1200 below `10^5` for `q ≤ 13`. `LB6_E1_12`, `LB8_E1_14_E4_2`:
+  coprime-partner lists for primorials.
+- **R_23# chain.** `LB7_E1_13_LemmaC` (Lemma C, universal sets), `LB8_E1_13_Step1`, `LB9_E1_13_Chain.chain23`:
+  every even `N ∈ [2·10^7, 40955958420]` has a prime `p ∈ (N/2, N)` with `gcd(N - p, 23#) = 1`.
+- **Core-sheet laws, in general.** `LB5_TheoremIP` (Theorem IP with its exact exception list), `LB6_E2_8`
+  (IP-ROW for every even `h`, CC, E and F with exact lists), `LB8_E2_10` (Theorem OBL and JZ (i), complete list),
+  `LB9_E4_2` (K4 characterisation `U` and uniqueness, `K3_BOTH`, `K3_UP`), `LB9_E2_12` (link graph LG on `[8, 2000]`).
+- **Theorem A (cover counts).** `LB3_TheoremA_1000` (finite check), `LB4_TheoremA_4mod6`, `LB4_TheoremA_all`
+  (all three residues mod 6, every `N`).
+- **Parity-cell structure.** `LB7_P6A`: P6-A in its corrected form (the original statement fails at `N = 6`),
+  parts B, C and the mirror form.
+- **Rickards-Stange erratum.** `LB8_Erratum`: the square clause of arXiv 2401.01860 Thm 2.6 fails for the
+  numerator case `(16, 3, 441)` and the denominator case `(4, 37, 1225)` (and N2-N4, D2-D3); `LB9_SKB8`: `3^ω(m) ≤ m`
+  for odd `m` and the square forms.
+- **Goldbach parity transform (SK-D).** `LB10_SKD1_E43` (finite cases R1-R3 of SK-D1, E4-3 covers),
+  `LB11_SKD1_PT1` (PT-1 tied to the literal `r'_A`), `LB10_K4_BP12` (K4 against BP12's counterexamples).
+- **Blind-prover checks and small lemmas.** `LB1_E2_1_lemma`, `LB2_BP1_S1`, `LB2_BP1_S3` (odd finite abelian groups:
+  at most 2 non-monochromatic elements, attained), `LB3_BP2_S1S2` (`φ(m) ≡ 2 mod 4` classification),
+  `LB4_BP3_S2`, `LB6_SKC_LemmaE`, `LB7_E3_3` (F_3[t] degree-4 exception).
+Not here: the large certificate chains (R_43# to 1.84·10^26, R_53# steps 1-18, RM-SHAPE), which need their own
+build setup, and the analytic Riesz/GRH results, which rest on certified zeros not available in Mathlib.
+
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),
   and the Rosser–Schoenfeld bound is a hypothesis here because it is not in Mathlib.
