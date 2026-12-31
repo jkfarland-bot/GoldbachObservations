@@ -1,0 +1,120 @@
+name: R_53# chain steps 19-119
+
+# Kernel-checks the rest of the R_53# chain without storing the certificates in the repository:
+# each job regenerates one step with chains/gen53/gen.py (deterministic) and compiles it; the last
+# job (matrix entry 0 is the downward chain and base) assembles chain53_119, the downward chain F1-F20 and the base into the theorem e19_53.
+# Runs when chains/gen53 or this workflow changes, or by hand (with an optional step range).
+
+on:
+  pull_request:
+    paths: ["chains/gen53/**", ".github/workflows/chains53.yml"]
+  push:
+    branches: [main]
+    paths: ["chains/gen53/**", ".github/workflows/chains53.yml"]
+  workflow_dispatch:
+    inputs:
+      first: {description: "first step", default: "19"}
+      last: {description: "last step", default: "119"}
+
+env:
+  FIRST: ${{ github.event.inputs.first || '19' }}
+  LAST: ${{ github.event.inputs.last || '119' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      steps: ${{ steps.p.outputs.steps }}
+    steps:
+      - id: p
+        run: echo "steps=$(python3 -c "import json; print(json.dumps([0] + list(range($FIRST, $LAST + 1))))")" >> "$GITHUB_OUTPUT"
+
+  step:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: ${{ fromJSON(needs.plan.outputs.steps) }}
+    steps:
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Restore compiled chain modules
+        uses: actions/cache/restore@v4
+        with:
+          path: chains/.olean
+          key: chains-${{ hashFiles('chains/**/*.lean', 'lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: chains-
+      - run: pip install sympy
+      - name: Generate and compile
+        run: |
+          if [ "${{ matrix.k }}" != "0" ]; then
+            python3 chains/gen53/gen.py ${{ matrix.k }} 4e6 1.5e5 2> gen.log; cat gen.log
+            lake env python3 chains/build.py 1 LB14S53.E${{ matrix.k }}G
+            G=chains/.olean/LB14S53/E${{ matrix.k }}G.olean.log
+            grep "depends on axioms" $G
+            grep -q "e19step${{ matrix.k }}' depends on axioms: \[propext, Classical.choice, Quot.sound\]" $G
+          else
+            for j in $(seq 1 20); do python3 chains/gen53/gendown.py $j 4e6 1.5e5 2>> gen.log; done
+            python3 chains/gen53/mkbase53.py
+            lake env python3 chains/build.py 1 $(for j in $(seq 1 20); do echo LB14S53.F${j}G; done) LB14S53.Base53
+            for j in $(seq 1 20); do grep -q "stepF$j' depends on axioms: \[propext, Classical.choice, Quot.sound\]" chains/.olean/LB14S53/F${j}G.olean.log; done
+            grep "depends on axioms" chains/.olean/LB14S53/Base53.olean.log
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step-${{ matrix.k }}
+          include-hidden-files: true
+          path: |
+            chains/.olean/LB14S53/E${{ matrix.k }}*
+            chains/.olean/LB14S53/F*
+            chains/.olean/LB14S53/Base53*
+            chains/LB14S53/E${{ matrix.k }}G.lean
+            chains/LB14S53/F*G.lean
+          if-no-files-found: error
+
+  full:
+    needs: step
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Restore compiled chain modules
+        uses: actions/cache/restore@v4
+        with:
+          path: chains/.olean
+          key: chains-${{ hashFiles('chains/**/*.lean', 'lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: chains-
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Assemble chain53 and the full theorem
+        run: |
+          for d in art/*/; do cp -r "$d". chains/; done
+          ls chains/LB14S53 | grep -c "G.lean$"
+          lake env python3 chains/build.py 1 LB14S53.Chain53_18
+          python3 chains/gen53/mkfull53.py $LAST
+          for m in Chain53_$LAST Full53; do
+            lake env sh -c "LEAN_PATH=$PWD/chains/.olean:\$LEAN_PATH lean -R chains -o chains/.olean/LB14S53/$m.olean chains/LB14S53/$m.lean" | tee $m.log
+            ! grep -q "error" $m.log
+          done
+          grep "depends on axioms" Chain53_$LAST.log Full53.log
+          ! grep "depends on axioms" Chain53_$LAST.log Full53.log | grep -v "\[propext, Classical.choice, Quot.sound\]"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full53
+          path: |
+            chains/LB14S53/Chain53_*.lean
+            chains/LB14S53/Full53.lean
+            *.log

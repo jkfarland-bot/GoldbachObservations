@@ -300,6 +300,12 @@ hours. `chains/Audit.lean` prints the axioms of the main results.
   (steps 1-18 of the 119 needed for the full R_53# range).
 - `LB14.rm_shape`, `rm_shape_53` (`LB14S53/RM.lean`): the RM-SHAPE reduction in general.
 - `LB11SKD2.R1`-`R3`, `LB12SKD.level11`, `level13`: SK-D parity-transform cases (Theorem 3, `j ≤ 3`, levels 11 and 13).
+- R_53# steps 19-119, the downward chain below `2·10^7` (20 sets, `chains/gen53/down53.txt`) and the base
+  `4 ≤ N ≤ 1663`: not stored as Lean files. `chains/gen53/` holds the deterministic generator (`gen.py`,
+  `gendown.py`, `mkbase53.py`, `mkfull53.py`, with `sets53.txt`), and the workflow `chains53.yml` regenerates
+  and kernel-checks every step in parallel jobs, then assembles `LB13.chain53_119` and the full theorem
+  `LB13.e19_53`: for every even `N` from 4 to the top of step 119 (about `1.17·10^43`), a prime `p` with
+  `N/2 < p < N` and `gcd(N - p, 53#) = 1` exists iff `N ∉ E53` (32 values, last 136).
 Method: universal residue sets with a proved-sound checker (`decide +kernel`), primality of the certificate
 primes by Mathlib, and a glue lemma per step. No `sorry`, no `native_decide`.
 

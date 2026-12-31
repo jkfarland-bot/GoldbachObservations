@@ -1,0 +1,49 @@
+import LB13S43.Base
+
+/-! v22 run15h_1229 (chains/gen53/mkbase53.py). E1-19 R_53#, the finite base 4 <= N <= @TOP@ (exceptions exactly E_53#). -/
+
+namespace LB13
+open LB12
+
+
+/-- E_53# (lanes/E1/E1-19/PROOFS.md). -/
+def E53 : List ℕ := [@E@]
+
+def PB53 : List ℕ := [@P@]
+
+theorem PB53_prime : ∀ p ∈ PB53, p.Prime := by
+  have h : PB53.all isPrB = true := by decide +kernel
+  intro p hp
+  exact (isPrB_iff p).1 (List.all_eq_true.1 h p hp)
+
+def okB53 (N : ℕ) : Bool := PB53.any (fun p => decide (N < 2 * p) && decide (p < N) && Nat.gcd (N - p) 32589158477190044730 == 1)
+
+theorem base53_pos (N : ℕ) (hN : Even N) (h4 : 4 ≤ N) (hT : N ≤ @TOP@) (hE : N ∉ E53) :
+    ∃ p, p.Prime ∧ N < 2 * p ∧ p < N ∧ Nat.Coprime (N - p) 32589158477190044730 := by
+  have key : (List.range @TOP1@).all (fun N => N % 2 == 1 || decide (N < 4) || E53.contains N || okB53 N) = true := by
+    decide +kernel
+  have k := List.all_eq_true.1 key N (List.mem_range.2 (by omega))
+  have h2 : N % 2 = 0 := Nat.even_iff.1 hN
+  simp only [Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq, List.contains_iff_mem] at k
+  rcases k with ((k | k) | k) | k
+  · omega
+  · omega
+  · exact absurd k hE
+  · simp only [okB53, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at k
+    obtain ⟨p, hp, ⟨h1, h2⟩, h3⟩ := k
+    exact ⟨p, PB53_prime p hp, h1, h2, Nat.coprime_iff_gcd_eq_one.2 h3⟩
+
+theorem base53_neg (N : ℕ) (hE : N ∈ E53) :
+    ¬ ∃ p, p.Prime ∧ N < 2 * p ∧ p < N ∧ Nat.Coprime (N - p) 32589158477190044730 := by
+  rintro ⟨p, hp, h1, h2, h3⟩
+  have key : E53.all (fun N => (List.range N).all (fun p => !(isPrB p && decide (N < 2 * p) &&
+      Nat.gcd (N - p) 32589158477190044730 == 1))) = true := by decide +kernel
+  have k := List.all_eq_true.1 (List.all_eq_true.1 key N hE) p (List.mem_range.2 h2)
+  have h3' : Nat.gcd (N - p) 32589158477190044730 = 1 := Nat.coprime_iff_gcd_eq_one.1 h3
+  rw [(isPrB_iff p).2 hp, h3'] at k
+  simp [h1] at k
+
+end LB13
+
+#print axioms LB13.base53_pos
+#print axioms LB13.base53_neg

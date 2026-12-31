@@ -7,7 +7,8 @@ in parallel without a memory limit) can exhaust a 16 GB machine. This script com
 A module whose source and imports are unchanged since its last successful compile is skipped
 (stamp files in chains/.olean), so a cached rerun is fast.
 
-Usage (from the repository root):  lake env python3 chains/build.py [JOBS]
+Usage (from the repository root):  lake env python3 chains/build.py [JOBS [MODULE ...]]
+(with MODULEs, only they and the chain modules they import are compiled)
 Then:                              lake env lean -R chains chains/Audit.lean   (with LEAN_PATH as below)
 """
 import hashlib, os, re, subprocess, sys, time
@@ -15,6 +16,7 @@ import hashlib, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, ".olean")
 JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+TARGETS = sys.argv[2:]
 TOPS = ("LB11S43", "LB11SKD", "LB12S43", "LB12SKD", "LB13S43", "LB14S53")
 
 
@@ -33,6 +35,15 @@ M = mods()
 deps = {}
 for m, p in M.items():
     deps[m] = [d for d in re.findall(r"^import\s+(\S+)", open(p).read(), re.M) if d in M]
+
+if TARGETS:
+    keep = set()
+    todo_t = list(TARGETS)
+    while todo_t:
+        m = todo_t.pop()
+        if m in keep: continue
+        keep.add(m); todo_t += deps[m]
+    M = {m: M[m] for m in keep}
 
 stamp = {}
 
