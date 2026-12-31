@@ -16,6 +16,10 @@ on:
       first: {description: "first step", default: "19"}
       last: {description: "last step", default: "119"}
 
+concurrency:
+  group: chains53-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   FIRST: ${{ github.event.inputs.first || '19' }}
   LAST: ${{ github.event.inputs.last || '119' }}

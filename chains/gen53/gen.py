@@ -66,6 +66,7 @@ exec(open(os.path.join(GEN,'hints.py')).read())
 HT=hints(S) if hi>10**18 else []
 pr='refine ⟨%s⟩ <;> primality'%', '.join(['?_']*len(S)) + ('' if not HT else ' (cert := .search { factors := [%s] })'%', '.join(map(str,HT)))
 tail='''
+set_option maxRecDepth 100000 in
 theorem T%(k)d_prime : ∀ p ∈ T%(k)d, p.Prime := by
   simp only [T%(k)d, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
   %(pr)s
