@@ -286,8 +286,22 @@ only Mathlib; finite parts use `decide +kernel` on Bool checkers with proved bri
 - **Blind-prover checks and small lemmas.** `LB1_E2_1_lemma`, `LB2_BP1_S1`, `LB2_BP1_S3` (odd finite abelian groups:
   at most 2 non-monochromatic elements, attained), `LB3_BP2_S1S2` (`φ(m) ≡ 2 mod 4` classification),
   `LB4_BP3_S2`, `LB6_SKC_LemmaE`, `LB7_E3_3` (F_3[t] degree-4 exception).
-Not here: the large certificate chains (R_43# to 1.84·10^26, R_53# steps 1-18, RM-SHAPE), which need their own
-build setup, and the analytic Riesz/GRH results, which rest on certified zeros not available in Mathlib.
+The large certificate chains are in `chains/` (next section). The analytic Riesz/GRH results are not formalized:
+they rest on certified zeros not available in Mathlib.
+
+### Certificate chains (v22 run): `chains/`
+About 430 generated modules from Lean bench seats LB-11 to LB-16, outside the default `lake build` target.
+They are compiled by `chains/build.py` (dependency order, one at a time by default: several modules need 5-7 GB) and
+checked in CI by the separate workflow `chains.yml`, which runs only when `chains/` changes and takes several
+hours. `chains/Audit.lean` prints the axioms of the main results.
+- `LB13.e17_43` (`LB13S43/Full63.lean`): for every even `N` with `4 ≤ N ≤ 184427452654538345699932640`,
+  there is a prime `p` with `N < 2p`, `p < N` and `gcd(N - p, 43#) = 1` iff `N ∉ E43`.
+- `LB13.chain53_18` (`LB14S53/Chain53_18.lean`): the same for `53#` on even `N ∈ [2·10^7, 4638034167133]`
+  (steps 1-18 of the 119 needed for the full R_53# range).
+- `LB14.rm_shape`, `rm_shape_53` (`LB14S53/RM.lean`): the RM-SHAPE reduction in general.
+- `LB11SKD2.R1`-`R3`, `LB12SKD.level11`, `level13`: SK-D parity-transform cases (Theorem 3, `j ≤ 3`, levels 11 and 13).
+Method: universal residue sets with a proved-sound checker (`decide +kernel`), primality of the certificate
+primes by Mathlib, and a glue lemma per step. No `sorry`, no `native_decide`.
 
 ## Not yet formalized
 - Permanent vanishing on the finite range `14852 ≤ n < 10^7`. This is a machine computation (seat O4),

@@ -1,0 +1,48 @@
+name: Certificate chains
+
+# Kernel-checks the R_43# / R_53# certificate chains in chains/ (about 430 modules, several hours).
+# Runs only when chains/ or this workflow changes, or by hand. Compiled modules are cached, and the
+# cache is saved even when the job stops early, so a rerun continues where the last one ended.
+
+on:
+  push:
+    branches: [main]
+    paths: ["chains/**", ".github/workflows/chains.yml"]
+  pull_request:
+    paths: ["chains/**", ".github/workflows/chains.yml"]
+  workflow_dispatch:
+
+jobs:
+  chains:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Restore compiled chain modules
+        uses: actions/cache/restore@v4
+        with:
+          path: chains/.olean
+          key: chains-${{ hashFiles('chains/**/*.lean', 'lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: chains-
+      - name: Compile the chains, one module at a time (some need 7 GB)
+        run: lake env python3 chains/build.py 1
+      - name: Save compiled chain modules
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: chains/.olean
+          key: chains-${{ hashFiles('chains/**/*.lean', 'lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Axiom audit
+        run: |
+          lake env sh -c 'LEAN_PATH="$PWD/chains/.olean:$LEAN_PATH" lean -R chains chains/Audit.lean' | tee audit.txt
+          if grep "depends on axioms" audit.txt | grep -v -E "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]"; then
+            echo "non-standard axiom found"; exit 1
+          fi
+          test "$(grep -c 'depends on axioms' audit.txt)" -ge 9
