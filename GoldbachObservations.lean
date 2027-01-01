@@ -70,3 +70,8 @@ import GoldbachObservations.V22.LB9_E1_13_Chain
 import GoldbachObservations.V22.LB9_E2_12
 import GoldbachObservations.V22.LB9_E4_2
 import GoldbachObservations.V22.LB9_SKB8
+import GoldbachObservations.V22Q.IPTW
+import GoldbachObservations.V22Q.P10A
+import GoldbachObservations.V22Q.K3
+import GoldbachObservations.V22Q.RelU
+import GoldbachObservations.V22Q.SurgL
