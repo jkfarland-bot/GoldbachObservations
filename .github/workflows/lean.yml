@@ -26,5 +26,12 @@ jobs:
             m="${f%.lean}"; m="${m//\//.}"
             echo "::group::$m"; lake build "$m"; echo "::endgroup::"
           done
+      - name: Build the V22Q modules one at a time
+        # DI.lean checks 15,015 residues by kernel computation (about 30 min, several GB).
+        run: |
+          for f in GoldbachObservations/V22Q/*.lean; do
+            m="${f%.lean}"; m="${m//\//.}"
+            echo "::group::$m"; lake build "$m"; echo "::endgroup::"
+          done
       - name: Build the library
         run: lake build
