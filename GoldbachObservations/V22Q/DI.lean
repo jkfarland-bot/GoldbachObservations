@@ -182,7 +182,7 @@ lemma typ3 (m : ℕ) : ((entry m).1 == 3) = (isP m && decide (17 ≤ m)) := by
   simp only [entry, typ]
   cases isP m <;> by_cases h : 17 ≤ m <;> by_cases h9 : 9 ≤ m <;> simp [h, h9]
 
-lemma typ1 (m : ℕ) (hm : m % 2 = 1) : ((entry m).1 == 1 && resOK r m) = goodB r m := by
+lemma typ1 (r m : ℕ) (hm : m % 2 = 1) : ((entry m).1 == 1 && resOK r m) = goodB r m := by
   simp only [entry, typ, goodB]
   cases isP m <;> by_cases h : 17 ≤ m <;> by_cases h9 : 9 ≤ m <;> simp [h, h9, hm]
 
@@ -199,7 +199,7 @@ lemma scan_sound (r : ℕ) : ∀ n m c i, m % 2 = 1 → m + 2 * n ≤ 1400 →
   | zero => intro m c i _ _ _ k hk; omega
   | succ n ih =>
     intro m c i hm hb h k hk hp hr h17
-    simp only [gen, scanE, Bool.and_eq_true, okE_entry, typ3, typ1 m hm, typ2] at h
+    simp only [gen, scanE, Bool.and_eq_true, okE_entry, typ3, typ1 r m hm, typ2] at h
     obtain ⟨h0, hrest⟩ := h
     rcases k with _ | k
     · simp only [Nat.mul_zero, Nat.add_zero] at hp hr h17 ⊢
