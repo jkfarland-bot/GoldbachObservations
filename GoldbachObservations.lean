@@ -75,3 +75,5 @@ import GoldbachObservations.V22Q.P10A
 import GoldbachObservations.V22Q.K3
 import GoldbachObservations.V22Q.RelU
 import GoldbachObservations.V22Q.SurgL
+import GoldbachObservations.V22Q.DI
+import GoldbachObservations.V22Q.SKD1
